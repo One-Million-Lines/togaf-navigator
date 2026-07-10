@@ -1,0 +1,401 @@
+Build a frontend-only React app using TypeScript, Tailwind CSS, and shadcn/ui.
+
+App name: TOGAF Navigator
+
+Goal:
+Create a highly navigable learning tool that explains TOGAF 10 end-to-end for technical people: enterprise architects, domain architects, IT managers, solution architects, tech leads, and CTO-like users.
+Make this fully working as a learning center about togaf. All under togaf-navigator folder
+
+Use TOGAF 10 structure:
+- Introduction and Core Concepts
+- ADM
+- ADM Techniques
+- Applying the ADM
+- Architecture Content
+- EA Capability and Governance
+- TOGAF Series Guides / practical application
+
+Important:
+Do not copy official TOGAF text. Explain in original, practical language.
+
+Design philosophy:
+- User understands the whole structure within seconds
+- Dense information is allowed, but must be easy to scan
+- Every visual choice must improve comprehension
+- Make abstract TOGAF concepts concrete through examples, analogies, tricks, and templates
+
+Tech stack:
+- React + TypeScript
+- Tailwind CSS
+- shadcn/ui
+- lucide-react icons
+- local state only
+- no backend
+- no authentication
+- no external API calls
+- responsive desktop-first design, but usable on tablet/mobile
+
+Core layout:
+1. Left sidebar navigation
+2. Main content area
+3. Right “context panel” with:
+   - key idea
+   - real-life analogy
+   - common mistake
+   - useful artifact
+   - interview explanation
+
+Top-level sections:
+1. TOGAF Map
+2. Core Concepts
+3. ADM Explorer
+4. BDAT Domains
+5. Techniques
+6. Applying ADM
+7. Architecture Content
+8. EA Capability & Governance
+9. Real Scenarios
+10. Comparisons
+11. Templates
+12. Tricks & Memory Aids
+13. Quiz / Interview Mode
+
+Detailed requirements:
+
+1. TOGAF Map
+Create a visual overview showing:
+- TOGAF as a modular enterprise architecture framework
+- ADM as the central method
+- Requirements Management in the center
+- BDAT domains
+- Architecture Content
+- Governance
+- Practical guides
+
+Use cards, arrows, badges, and concise explanations.
+
+2. Core Concepts
+Explain:
+- Enterprise Architecture
+- Architecture Framework
+- Architecture Repository
+- Architecture Principles
+- Stakeholders
+- Viewpoints and Views
+- Architecture Building Blocks
+- Solution Building Blocks
+- Baseline Architecture
+- Target Architecture
+- Gap Analysis
+- Roadmap
+- Governance
+
+Each concept card must include:
+- Simple explanation
+- Technical analogy
+- Real-world example
+- Common confusion
+- “Say it in one sentence”
+
+3. ADM Explorer
+Create an interactive ADM phase explorer.
+
+Phases:
+- Preliminary
+- Phase A: Architecture Vision
+- Phase B: Business Architecture
+- Phase C: Information Systems Architecture
+  - Data Architecture
+  - Application Architecture
+- Phase D: Technology Architecture
+- Phase E: Opportunities & Solutions
+- Phase F: Migration Planning
+- Phase G: Implementation Governance
+- Phase H: Architecture Change Management
+- Requirements Management
+
+For every phase include:
+- Purpose
+- Questions answered
+- Inputs
+- Activities
+- Outputs
+- Stakeholders involved
+- Common artifacts
+- Common mistakes
+- Practical example
+- Shortcut explanation
+- Interview answer
+
+Add a visual flow with clickable phases.
+
+4. BDAT Domains
+Create four deep-dive cards:
+- Business Architecture
+- Data Architecture
+- Application Architecture
+- Technology Architecture
+
+For each:
+- What it means
+- What architects model
+- Typical diagrams
+- Example questions
+- Example deliverables
+- Anti-patterns
+- How it connects to the other domains
+
+Use a “city planning” analogy:
+- Business = city needs and zoning
+- Data = maps, records, ownership
+- Applications = public services and buildings
+- Technology = roads, utilities, power, infrastructure
+
+5. Techniques
+Include practical explanations of:
+- Stakeholder management
+- Architecture principles
+- Business scenarios
+- Gap analysis
+- Migration planning
+- Risk management
+- Capability-based planning
+- Architecture trade-offs
+- Readiness assessment
+- Interoperability
+- Architecture reviews
+
+Each technique must answer:
+- When to use it
+- How to use it
+- Example
+- Output
+- Mistake to avoid
+
+6. Applying ADM
+Explain how ADM changes by context:
+- Agile delivery
+- Digital transformation
+- Cloud migration
+- Data platform modernization
+- SaaS implementation
+- M&A integration
+- Security-heavy environments
+- Small company vs large enterprise
+
+Add a “choose your context” selector that changes recommendations.
+
+7. Architecture Content
+Explain:
+- Deliverables
+- Artifacts
+- Building blocks
+- Architecture repository
+- Architecture landscape
+- Standards information base
+- Reference library
+- Governance log
+
+Create a mini content metamodel:
+- Stakeholder
+- Concern
+- Viewpoint
+- View
+- Requirement
+- Principle
+- Capability
+- Process
+- Data entity
+- Application component
+- Technology component
+- Work package
+
+8. EA Capability & Governance
+Explain:
+- Architecture board
+- Architecture function
+- Architecture compliance
+- Governance checkpoints
+- Architecture contract
+- Decision rights
+- Architecture maturity
+- Skills and roles
+
+Include role cards:
+- Enterprise Architect
+- Domain Architect
+- Solution Architect
+- Business Architect
+- Data Architect
+- Security Architect
+- IT Manager
+- Product Manager
+
+For each role:
+- What they care about
+- How they use TOGAF
+- What artifacts they own
+- What questions they ask
+
+9. Real Scenarios
+Create at least 6 scenario walkthroughs:
+- Bank modernizes card platform
+- SaaS company adds enterprise SSO
+- Ecommerce company replaces marketing automation platform
+- Manufacturer implements ERP
+- Company migrates from legacy systems to cloud
+- Enterprise introduces AI assistant for email/calendar/tasks
+
+For each scenario:
+- Business problem
+- Stakeholders
+- ADM phases used
+- BDAT impact
+- Key artifacts
+- Roadmap example
+- Risks
+- Governance points
+- Final architecture story
+
+10. Comparisons
+Create comparison cards:
+- TOGAF vs Agile
+- TOGAF vs SAFe
+- TOGAF vs Zachman
+- TOGAF vs ArchiMate
+- TOGAF vs ITIL
+- TOGAF vs Domain-Driven Design
+- TOGAF vs Cloud Well-Architected Frameworks
+- TOGAF vs Product Management
+
+Each comparison:
+- What each is good for
+- Where they overlap
+- Where they differ
+- How they work together
+- Practical example
+
+11. Templates
+Create reusable frontend-only templates:
+- Architecture Vision one-pager
+- Stakeholder map
+- Capability map
+- Application landscape
+- Data flow inventory
+- Technology standards checklist
+- Gap analysis table
+- Migration roadmap
+- Architecture decision record
+- Architecture principles
+- Governance checklist
+- Risk register
+
+Templates should be displayed as structured cards/tables with example filled values.
+
+12. Tricks & Memory Aids
+Include memorable shortcuts:
+- BDAT: Business decides, Data informs, Applications enable, Technology supports
+- ADM: Understand, design, plan, govern, adapt
+- Baseline vs Target: where we are vs where we need to be
+- Gap: what must change
+- Roadmap: when and in what order
+- Governance: make sure delivery does not drift
+- Architecture is not diagrams; it is structured decision-making
+
+13. Quiz / Interview Mode
+Create:
+- Flashcards
+- Multiple choice questions
+- Scenario questions
+- “Explain in 60 seconds” prompts
+- Interview-style answers
+
+Users should be able to filter by:
+- Beginner
+- Practitioner
+- Interview prep
+- Real work
+
+UI/UX requirements:
+- Use shadcn cards, tabs, accordion, badges, buttons, scroll areas, command/search, dialog, progress, tooltip
+- Add global search across concepts, ADM phases, templates, and scenarios
+- Add bookmarks/favorites stored in localStorage
+- Add “learning path” progress stored in localStorage
+- Add difficulty badges: Beginner, Practitioner, Advanced
+- Add role filter: EA, Domain Architect, IT Manager, Solution Architect, CTO
+- Add “Explain simply” toggle that makes content shorter and less formal
+- Add “Practical mode” toggle that emphasizes examples and artifacts
+
+Visual design:
+- Clean enterprise dashboard style
+- Use muted backgrounds
+- Use strong hierarchy
+- Use color-coded domains:
+  - Business
+  - Data
+  - Application
+  - Technology
+  - Governance
+  - Requirements
+- Avoid decorative visuals unless they improve understanding
+- Use diagrams built with CSS/cards, not images
+
+Data model:
+Create local TypeScript data files:
+- concepts.ts
+- admPhases.ts
+- domains.ts
+- techniques.ts
+- scenarios.ts
+- comparisons.ts
+- templates.ts
+- quizzes.ts
+- roles.ts
+- memoryAids.ts
+
+Main components:
+- AppShell
+- SidebarNav
+- TopSearch
+- ContextPanel
+- TogafMap
+- ConceptCard
+- AdmExplorer
+- AdmPhaseDetail
+- DomainDeepDive
+- TechniqueCard
+- ScenarioWalkthrough
+- ComparisonMatrix
+- TemplateLibrary
+- QuizMode
+- Flashcard
+- RoleLens
+- BookmarkButton
+- ProgressTracker
+
+Important content tone:
+- Practical
+- Clear
+- Technical but not academic
+- Explain TOGAF as a decision-making and change-management framework
+- Always connect theory to real enterprise situations
+
+Acceptance criteria:
+- App runs with npm install and npm run dev
+- No backend required
+- No broken imports
+- All sections have meaningful sample content
+- ADM Explorer is interactive
+- Search works
+- Bookmarks work
+- Progress works
+- Responsive layout works
+- Code is clean and componentized
+- TypeScript types are used properly
+
+Deliver:
+- Full working React app
+- Componentized code
+- Local structured content
+- Clean UI
+- Enough real content that the app is useful immediately, not just placeholder text
