@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { NavLink } from "react-router-dom";
 import { Menu, X, Wand2, Hammer, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,19 @@ export function TopBar() {
   const [roleOpen, setRoleOpen] = useState(false);
   const { explainSimply, practicalMode, roleFilter, setExplainSimply, setPracticalMode, setRoleFilter } =
     usePreferences();
+
+  useEffect(() => {
+    if (!mobileOpen) {
+      return;
+    }
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [mobileOpen]);
 
   const activeRole = ROLES.find((r) => r.value === roleFilter) ?? ROLES[0];
 
@@ -91,43 +105,45 @@ export function TopBar() {
       </div>
 
       {/* Mobile nav drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
-          <div className="absolute inset-0 bg-primary/40" onClick={() => setMobileOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-72 overflow-y-auto bg-sidebar p-4 text-sidebar-foreground">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-sm font-semibold text-white">TOGAF Navigator</span>
-              <button onClick={() => setMobileOpen(false)} aria-label="Close navigation">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            {NAV_GROUPS.map((group) => (
-              <div key={group.label} className="mb-3">
-                <p className="px-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-sidebar-muted">
-                  {group.label}
-                </p>
-                {group.items.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.to === "/"}
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      cn(
-                        "flex items-center gap-2.5 rounded-md px-2 py-2 text-sm",
-                        isActive ? "bg-sidebar-accent/15 text-white" : "text-sidebar-foreground/80",
-                      )
-                    }
-                  >
-                    <Icon name={item.icon} className="h-4 w-4" />
-                    {item.label}
-                  </NavLink>
-                ))}
+      {mobileOpen &&
+        createPortal(
+          <div className="fixed inset-0 z-[70] md:hidden">
+            <div className="absolute inset-0 bg-primary/40" onClick={() => setMobileOpen(false)} />
+            <div className="absolute inset-y-0 left-0 w-72 overflow-y-auto bg-sidebar p-4 text-sidebar-foreground shadow-xl">
+              <div className="mb-4 flex items-center justify-between">
+                <span className="text-sm font-semibold text-white">TOGAF Navigator</span>
+                <button onClick={() => setMobileOpen(false)} aria-label="Close navigation">
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-            ))}
-          </div>
-        </div>
-      )}
+              {NAV_GROUPS.map((group) => (
+                <div key={group.label} className="mb-3">
+                  <p className="px-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-sidebar-muted">
+                    {group.label}
+                  </p>
+                  {group.items.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.to === "/"}
+                      onClick={() => setMobileOpen(false)}
+                      className={({ isActive }) =>
+                        cn(
+                          "flex items-center gap-2.5 rounded-md px-2 py-2 text-sm",
+                          isActive ? "bg-sidebar-accent/15 text-white" : "text-sidebar-foreground/80",
+                        )
+                      }
+                    >
+                      <Icon name={item.icon} className="h-4 w-4" />
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>,
+          document.body,
+        )}
     </header>
   );
 }
