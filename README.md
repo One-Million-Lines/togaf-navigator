@@ -48,7 +48,7 @@ TOGAF Navigator turns a dense framework into something you can understand in an 
 ## Getting started
 
 ```bash
-npm install
+npm ci --include=dev
 npm run dev       # http://localhost:5312
 ```
 
